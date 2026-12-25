@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>280 TOUSI Agent Dashboard - AI Capstone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="TOUSI core logo"><circle cx="32" cy="32" r="28" fill="#0b1e33"/><circle cx="32" cy="32" r="17" fill="none" stroke="#7fd4ff" stroke-width="3"/><circle cx="32" cy="32" r="7" fill="#addbfd"/><path d="M32 4v11M32 49v11M4 32h11M49 32h11" stroke="#7fd4ff" stroke-width="3" stroke-linecap="round"/></svg>
+    <div>
+      <p class="kicker">Project 280 / 280 - AI Level - Capstone</p>
+      <h1>TOUSI Agent Dashboard</h1>
+      <p class="sub">The final project of the 280 series. Real 25-agent roster names, simulated status and activity - this page does not control live agents.</p>
+    </div>
+  </div>
+  <div class="capstone"><strong>280 / 280</strong><span>Series complete</span></div>
+</header>
+
+<section class="hero">
+  <div class="hero-main">
+    <h2>280 projects. One builder.</h2>
+    <p>152 original projects, plus 48 Advanced, 50 Cybersecurity, and 30 AI projects. Total: 152 + 48 + 50 + 30 = <strong id="heroTotal">280</strong>.</p>
+    <p class="credit-big">Built by MITHAIGHAR TOUFIQ</p>
+  </div>
+  <div class="hero-stats" id="levelStats"></div>
+</section>
+
+<main class="layout">
+  <section class="card agents-card">
+    <div class="row-head">
+      <div><h2>25-Agent Roster</h2><p class="muted">Real agent names and domains from the TOUSI roster. Status and activity below are a clearly labelled simulation for this demo.</p></div>
+      <span class="sim-badge">SIMULATION</span>
+    </div>
+    <div class="controls">
+      <input id="searchInput" type="search" placeholder="Search agents, for example: finance, email, security" aria-label="Search agents">
+      <select id="statusFilter" aria-label="Filter by simulated status">
+        <option value="all">All statuses</option>
+        <option value="Active">Active (simulated)</option>
+        <option value="Standby">Standby (simulated)</option>
+        <option value="Planned">Planned (simulated)</option>
+      </select>
+      <select id="groupFilter" aria-label="Filter by group">
+        <option value="all">All groups</option>
+        <option value="Social">Social</option>
+        <option value="Work">Work</option>
+        <option value="Life">Life</option>
+        <option value="Creative">Creative</option>
+      </select>
+    </div>
+    <p id="resultCount" class="muted"></p>
+    <div id="agentGrid" class="agent-grid"></div>
+    <p id="noResults" class="error"></p>
+  </section>
+
+  <aside class="side">
+    <section class="card" id="detailCard">
+      <h2>Agent Detail</h2>
+      <div id="agentDetail"><p class="muted">Select an agent card to see its role and simulated activity.</p></div>
+    </section>
+
+    <section class="card">
+      <h2>Project Series Chart</h2>
+      <p class="muted">Projects per level, drawn as SVG bars.</p>
+      <div id="chart"></div>
+      <div class="totals" id="totals"></div>
+    </section>
+
+    <section class="card">
+      <div class="row-head"><h2>Simulated Activity</h2><button id="tickBtn" type="button" class="ghost">Simulate activity</button></div>
+      <p class="muted">Demo feed only - no live agents are running from this page.</p>
+      <ul id="activityFeed" class="feed"></ul>
+    </section>
+
+    <section class="card tousi">
+      <h2>Ask TOUSI</h2>
+      <p class="muted">TOUSI assistant panel - rule-based demo replies in Hinglish, not a cloud LLM.</p>
+      <div id="tousiMessages" class="tousi-messages" aria-live="polite"></div>
+      <div class="quick" id="tousiQuick"></div>
+      <form id="tousiForm" class="composer">
+        <input id="tousiInput" type="text" maxlength="200" placeholder="Boss, kuch puchiye - agents, projects, status" aria-label="Ask TOUSI">
+        <button type="submit" class="primary">Send</button>
+      </form>
+      <p id="tousiError" class="error" role="alert"></p>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <p class="credit-big">Built by MITHAIGHAR TOUFIQ</p>
+  <p>Project 280 of 280 - TOUSI Agent Dashboard - AI Level Capstone - Offline demo with simulated agent status, no live control.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
